@@ -1,0 +1,62 @@
+:root {
+    --color-primary-pale: #fffbf4;
+    --color-accent-light: #fef8f0;
+    --color-text: #2d2d2d;
+    --color-text-light: #666666;
+    --btn-primary: #e67e22;
+}
+
+/* Remove body styling to use theme.css instead */
+.page-header { background: linear-gradient(135deg, var(--color-primary-pale) 0%, var(--color-accent-light) 100%); padding: 2rem; border-radius: 16px; margin-bottom: 2rem; border: 1px solid #f3e5d8; }
+.page-header-content { display: flex; justify-content: space-between; align-items: center; }
+.page-title h1 { font-size: 2rem; margin: 0 0 0.5rem 0; color: var(--color-text); }
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+.stat-card-small { background: #fff; padding: 1.25rem; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); border: 1px solid #eee; }
+.stat-card-small-label { font-size: 0.875rem; color: var(--color-text-light); }
+.stat-card-small-value { font-size: 1.75rem; font-weight: bold; margin-top: 0.5rem; }
+
+/* Dynamic Layouts & Modals styling */
+.filter-section { background: #fff; padding: 1.25rem; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid #eee; }
+.filter-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.filter-group { display: flex; flex-direction: column; gap: 0.5rem; min-width: 200px; }
+.filter-group input, .filter-group select { padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px; }
+
+.courses-table-container { background: #fff; border-radius: 12px; border: 1px solid #eee; overflow: hidden; }
+.courses-table { width: 100%; border-collapse: collapse; text-align: left; }
+.courses-table th, .courses-table td { padding: 1rem 1.5rem; border-bottom: 1px solid #eee; }
+.courses-table th { background: #f9f9f9; font-weight: 600; color: #444; }
+
+/* Status Badges */
+.status-badge { padding: 0.25rem 0.75rem; border-radius: 99px; font-size: 0.813rem; font-weight: 500; }
+.status-active { background-color: #e6f7ed; color: #10b981; }
+.status-inactive { background-color: #feecef; color: #ef4444; }
+.status-on-leave { background-color: #fff9db; color: #f59e0b; }
+
+/* Level Badges mapping level options */
+.level-badge { padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
+.level-beginner { background: rgba(16, 185, 129, 0.15); color: #10B981; }
+.level-intermediate { background: rgba(245, 158, 11, 0.15); color: #F59E0B; }
+.level-advanced { background: rgba(239, 68, 68, 0.15); color: #EF4444; }
+
+/* Modals Core Overlay Architecture */
+.modal-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.4); display: none; justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background: #fff; border-radius: 12px; padding: 2rem; width: 90%; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+.modal-large { max-width: 700px; }
+.modal-small { max-width: 400px; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.modal-close { background: none; border: none; font-size: 1.25rem; cursor: pointer; }
+.edit-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.full-width { grid-column: span 2; }
+
+/* Button Classes */
+.btn { padding: 0.75rem 1.5rem; border-radius: 8px; border: none; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
+.btn-primary { background: var(--btn-primary); color: white; }
+.btn-outline { border: 1px solid #ddd; background: transparent; color: #333; }
+.btn-icon { background: none; border: none; cursor: pointer; font-size: 1.1rem; padding: 0.25rem; }
+
+/* Toast Notifications styling Engine */
+.toast-notification { position: fixed; bottom: 20px; right: 20px; background: #333; color: #fff; padding: 1rem 1.5rem; border-radius: 8px; transform: translateY(100px); opacity: 0; transition: all 0.3s ease; z-index: 2000; }
+.toast-notification.show { transform: translateY(0); opacity: 1; }
+.toast-success { background: #10b981; }
+.toast-error { background: #ef4444; }
+.pagination-container { padding: 1rem; display: flex; justify-content: flex-end; }

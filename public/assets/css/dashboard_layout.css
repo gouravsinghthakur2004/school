@@ -1,0 +1,475 @@
+/* ============================================================
+   GLOBAL VARIABLES & VARIANT PALETTES
+   ============================================================ */
+:root {
+    --color-primary: #7EC8A3;
+    --color-secondary: #C9B8E8;
+    --color-white: #ffffff;
+    --color-text: #2d3748;
+    --color-bg-main: #f7fafc;
+    --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.dark-theme {
+    --color-white: #1a202c;
+    --color-text: #edf2f7;
+    --color-bg-main: #121620;
+}
+
+/* ============================================================
+   LAYOUT CONTAINER ALIGNMENTS 
+   ============================================================ */
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+    background: var(--color-bg-main);
+    color: var(--color-text);
+}
+
+.dashboard-content {
+    flex: 1;
+    padding: 2rem;
+    background: var(--color-bg-main);
+    transition: padding var(--transition-smooth);
+}
+
+.page-content-wrapper {
+    padding: 0;
+    max-width: 100%;
+}
+
+/* ============================================================
+   SIDEBAR NAV STRUCTURE DESIGN
+   ============================================================ */
+.sidebar {
+    width: 260px;
+    background: var(--color-white);
+    border-right: 1px solid rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    transition: width var(--transition-smooth);
+    overflow-x: hidden;
+}
+
+.sidebar-collapsed .sidebar {
+    width: 70px;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.sidebar-collapsed .sidebar-brand-name {
+    display: none;
+}
+
+.sidebar-section {
+    padding: 0.5rem 1rem;
+}
+
+.sidebar-section-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.5;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-collapsed .sidebar-section-title {
+    display: none;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all var(--transition-smooth);
+    position: relative;
+}
+
+.sidebar-item:hover, .sidebar-item.active {
+    background: rgba(126, 200, 163, 0.15);
+    color: var(--color-primary);
+}
+
+.sidebar-collapsed .sidebar-text {
+    display: none;
+}
+
+/* Tooltips system when sidebar is collapsed */
+.sidebar-tooltip {
+    position: absolute;
+    left: 80px;
+    background: #2d3748;
+    color: #fff;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+.sidebar-collapsed .sidebar-item:hover .sidebar-tooltip {
+    opacity: 1;
+}
+
+.sidebar-logout {
+    background: none;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    color: inherit;
+    font-size: inherit;
+    text-align: left;
+}
+
+/* ============================================================
+   TOP HEADERS NAV DESIGN ELEMENTS
+   ============================================================ */
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: var(--color-white);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    min-height: 64px;
+}
+
+.dashboard-header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem; /* consistent spacing between header items */
+    flex-wrap: nowrap; /* keep items in single row */
+}
+
+.sidebar-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.25rem;
+    color: var(--color-text);
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    transition: background var(--transition-smooth);
+    margin-right: 1rem;
+}
+
+.sidebar-toggle:hover {
+    background: var(--color-bg-main);
+}
+
+.theme-toggle {
+    background: var(--color-white);
+    border: 1px solid rgba(0,0,0,0.1) !important;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    padding: 0.6rem;
+    font-size: 1.25rem;
+    color: var(--color-text);
+    transition: all var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    background: var(--color-bg-main);
+    border-color: var(--color-primary) !important;
+}
+
+.notification-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.notification-bell {
+    background: var(--color-white);
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    padding: 0.6rem;
+    font-size: 1.25rem;
+    color: var(--color-text);
+    position: relative;
+    transition: all var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-bell:hover {
+    background: var(--color-bg-main);
+    border-color: var(--color-primary);
+}
+
+/* Responsive: reduce spacing on smaller viewports to prevent overflow */
+@media (max-width: 900px) {
+    .dashboard-header-right { gap: 1rem; }
+    .sidebar-toggle { margin-right: 0.5rem; }
+    .dashboard-content { padding: 1.5rem; }
+}
+
+@media (max-width: 768px) {
+    .dashboard-header-right { gap: 0.75rem; }
+    .dashboard-content { padding: 1rem; }
+}
+
+@media (max-width: 580px) {
+    .dashboard-header-right { gap: 0.5rem; }
+    .dashboard-header { padding: 0.75rem 1rem; }
+    .sidebar-toggle { display: none; } /* hide toggle on small screens */
+    .academic-year-btn .academic-year-text { display: none; } /* keep icon only on very small screens */
+    .header-user-name { display: none; } /* hide user name on very small screens */
+    .dashboard-content { padding: 0.75rem; }
+}
+
+/* ============================================================
+   DROPDOWNS SYSTEM (Academic & Notifications)
+   ============================================================ */
+.academic-year-selector, .notification-dropdown {
+    position: relative;
+}
+
+.academic-year-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    background: var(--color-white);
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    color: var(--color-text);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all var(--transition-smooth);
+    white-space: nowrap;
+}
+
+.academic-year-btn:hover {
+    background: var(--color-bg-main);
+    border-color: var(--color-primary);
+}
+
+.academic-year-dropdown, .notification-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 320px;
+    background: var(--color-white);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border: 1px solid rgba(0,0,0,0.05);
+    display: none;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.academic-year-dropdown.show, .notification-dropdown.show {
+    display: flex;
+}
+
+.academic-year-header, .notification-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background: var(--color-bg-main);
+    font-weight: 600;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.academic-year-option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.academic-year-option:hover, .academic-year-option.active {
+    background: rgba(126, 200, 163, 0.08);
+}
+
+.academic-year-footer, .notification-footer {
+    padding: 0.75rem;
+    font-size: 0.75rem;
+    text-align: center;
+    background: var(--color-bg-main);
+    opacity: 0.8;
+}
+
+/* Notification Items Grid Framework */
+.notification-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: #E57373;
+    color: white;
+    font-size: 0.65rem;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    border: 2px solid var(--color-white);
+}
+
+.notification-item {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+    cursor: pointer;
+    position: relative;
+}
+
+.notification-item.unread {
+    background: rgba(201, 184, 232, 0.05);
+}
+
+.notification-item:hover .notification-delete {
+    opacity: 1;
+}
+
+.notification-delete {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    opacity: 0;
+    color: #E57373;
+}
+
+.mark-all-read {
+    background: none;
+    border: none;
+    color: var(--color-primary);
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+/* ============================================================
+   USER INFO PROFILE AND BUTTON NODES
+   ============================================================ */
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    transition: background var(--transition-smooth);
+}
+
+.header-user:hover {
+    background: var(--color-bg-main);
+}
+
+.header-user-avatar {
+    width: 36px;
+    height: 36px;
+    background: var(--color-primary);
+    color: white;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+}
+
+.header-user-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text);
+    white-space: nowrap;
+}
+
+.logout-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    background: var(--color-white);
+    color: var(--color-text);
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-smooth);
+    white-space: nowrap;
+}
+
+.logout-btn:hover {
+    background: var(--color-bg-main);
+    border-color: var(--color-error);
+    color: var(--color-error);
+}
+
+.logout-btn-icon {
+    font-size: 1rem;
+}
+
+/* ============================================================
+   TOAST ELEMENT STRUCTURE ANIMATIONS 
+   ============================================================ */
+.toast-notification {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 10000;
+    font-weight: 600;
+    min-width: 320px;
+    max-width: 400px;
+    animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(400px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.toast-success { background: #7EC8A3; color: white; }
+.toast-error { background: #E57373; color: white; }
+.toast-warning { background: #FFB74D; color: white; }
+.toast-info { background: #7DB4D9; color: white; }
+
+.toast-icon {
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toast-message { flex: 1; }
+.toast-close { background: none; border: none; color: white; font-size: 1.25rem; cursor: pointer; opacity: 0.8; }
+.toast-close:hover { opacity: 1; }

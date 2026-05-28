@@ -1,0 +1,203 @@
+/* assets/css/dashboard.css */
+:root {
+    --color-primary: #7EC8A3;
+    --color-primary-dark: #5fa381;
+    --color-primary-pale: rgba(126, 200, 163, 0.15);
+    --color-accent-light: rgba(201, 184, 232, 0.2);
+    --color-text: #2D3748;
+    --color-text-light: #718096;
+    --color-cream: #FAF8F5;
+    --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.06);
+    --border-light: 1px solid #F5F0E6;
+}
+
+/* Base View Wrappers structural layout setup matching original application spacing */
+.dashboard-content {
+    font-family: 'Poppins', 'Inter', sans-serif;
+    padding: 2rem;
+    background-color: #FDFBF7;
+    color: var(--color-text);
+}
+
+.mb-2 { margin-bottom: 2rem; }
+
+/* Dashboard Top Header Welcome banner card specifications rules layout */
+.welcome-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    box-shadow: var(--shadow-sm);
+    border: var(--border-light);
+    margin-bottom: 2rem;
+}
+.welcome-card h2 { margin: 0 0 0.5rem 0; font-size: 1.75rem; font-weight: 700; }
+.welcome-card p { margin: 0; color: var(--color-text-light); font-size: 1rem; }
+
+.alert-banner {
+    padding: 1rem;
+    background: #FFF3CD;
+    border: 1px solid #FFC107;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* Operational Statistics KPI Numeric Dashboard grid layout specifications cards rules */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+.stat-card {
+    background: white;
+    padding: 1.25rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    border: var(--border-light);
+    transition: transform 0.2s ease;
+}
+.stat-card:hover { transform: translateY(-2px); }
+.stat-card-header { display: flex; align-items: center; justify-content: space-between; }
+.stat-card-icon { font-size: 1.5rem; }
+.stat-card-value { font-size: 1.85rem; font-weight: 700; margin: 0.5rem 0; color: var(--color-text); }
+.stat-card-label { color: var(--color-text-light); font-size: 0.875rem; font-weight: 500; }
+
+/* Chart and Container components layout alignment adjustments setups models */
+.charts-row-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+.chart-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    border: var(--border-light);
+}
+.canvas-container {
+    height: 250px;
+    position: relative;
+    background: #F8F9FA;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+/* Indicators configuration settings attributes engine lines rule updates */
+.quick-actions-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+.quick-actions-header h3 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+.action-link-btn { color: var(--color-primary-dark); font-size: 0.875rem; font-weight: 600; text-decoration: none; }
+
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+}
+.live-dot {
+    height: 8px; width: 8px;
+    background-color: #EF4444;
+    border-radius: 50%;
+    display: inline-block;
+    animation: blinker 1.5s linear infinite;
+}
+@keyframes blinker { 50% { opacity: 0.3; } }
+
+/* Split structure styles definition blocks rules inside template engine metrics */
+.fee-split-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    align-items: center;
+}
+.canvas-container.doughnut-view { max-width: 300px; margin: 0 auto; background: none; }
+.fee-cards-column { display: flex; flex-direction: column; gap: 0.75rem; }
+.fee-badge-item { display: flex; align-items: center; gap: 1rem; padding: 0.85rem 1.25rem; border-radius: 12px; }
+.fee-badge-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; color: white; }
+.fee-badge-lbl { font-size: 0.825rem; color: var(--color-text-light); }
+.fee-badge-val { font-size: 1.35rem; font-weight: 700; }
+.fee-badge-pct { margin-left: auto; font-size: 1.15rem; font-weight: 700; }
+
+/* Financial breakdown semantic theme variations settings config mappings sets */
+.badge-collected { background: rgba(126, 200, 163, 0.12); }
+.icon-collected { background: #7EC8A3; }
+.color-collected { color: #7EC8A3; }
+.badge-pending { background: rgba(201, 184, 232, 0.18); }
+.icon-pending { background: #C9B8E8; }
+.color-pending { color: #C9B8E8; }
+.badge-overdue { background: rgba(229, 115, 115, 0.12); }
+.icon-overdue { background: #E57373; }
+.color-overdue { color: #E57373; }
+
+/* Navigation shortcuts panels elements maps grid layout engine components rule options */
+.quick-actions-box { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: var(--shadow-sm); border: var(--border-light); margin-bottom: 1.5rem; }
+.quick-actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1rem; }
+.quick-action-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem 0.5rem;
+    background: var(--color-cream);
+    border-radius: 14px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+.quick-action-item:hover { background: var(--color-primary-pale); }
+.quick-action-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.quick-action-label { font-size: 0.85rem; font-weight: 600; color: var(--color-text); text-align: center; }
+
+/* Marketing Analytics Promos Highlights components styling profiles blocks logic context */
+.alert-banner-cta {
+    margin-top: 1.5rem; margin-bottom: 2rem; padding: 1.5rem; border-radius: 16px;
+    background: linear-gradient(135deg, rgba(126,200,163,0.1) 0%, rgba(201,184,232,0.15) 100%);
+    border: 2px solid var(--color-primary);
+}
+.cta-flex-wrapper { display: flex; align-items: center; justify-content: space-between; gap: 2rem; wrap: wrap; }
+.cta-flex-wrapper h3 { margin: 0 0 0.25rem 0; font-size: 1.35rem; font-weight: 700; }
+.cta-flex-wrapper p { margin: 0; color: var(--color-text-light); font-size: 0.925rem; }
+.btn-primary-cta {
+    background: var(--color-primary); color: white; padding: 0.75rem 1.25rem;
+    border-radius: 10px; font-weight: 600; text-decoration: none; white-space: nowrap;
+    transition: background 0.2s ease;
+}
+.btn-primary-cta:hover { background: var(--color-primary-dark); }
+
+/* Dual Split Component Columns configurations rules parameters maps variables fields */
+.dual-column-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1.5rem;
+}
+.right-stack-split { display: flex; flex-direction: column; gap: 1.5rem; }
+.stack-list-layout { display: flex; flex-direction: column; gap: 0.85rem; }
+
+.list-row-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--color-cream);
+    border-radius: 14px;
+}
+.list-row-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+.list-row-body { flex: 1; }
+.list-row-title { font-weight: 600; font-size: 0.95rem; color: var(--color-text); }
+.list-row-desc { font-size: 0.85rem; color: var(--color-text-light); margin-top: 0.15rem; }
+.list-row-time { font-size: 0.8rem; color: var(--color-text-light); font-weight: 500; }
+
+/* Screen responsive layout adaptions maps media constraints breaks query triggers rule sets */
+@media(max-width: 576px) {
+    .dashboard-content { padding: 1rem; }
+    .charts-row-container, .dual-column-layout { grid-template-columns: 1fr; }
+    .cta-flex-wrapper { flex-direction: column; align-items: flex-start; gap: 1rem; }
+}

@@ -1,0 +1,97 @@
+.analytics-header {
+  padding: 2rem 2rem 1rem;
+}
+
+/* Tab Handling & Active indicators */
+.graph-tabs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0 2rem 1.5rem;
+  overflow-x: auto;
+}
+.graph-tab {
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  background: #f3f4f6;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.graph-tab.active {
+  background: #7EC8A3;
+  color: white;
+}
+
+/* Grid layout structures */
+.stats-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  padding: 0 2rem 2rem;
+}
+.stat-overview-card {
+  background: white;
+  padding: 1.25rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+.graph-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.5rem;
+  padding: 0 2rem 2rem;
+}
+.full-width-graph {
+  grid-template-columns: 1fr;
+}
+
+/* Custom CSS Chart variables mapping */
+.bar-chart-bar {
+  width: var(--bar-width, 0%);
+  height: 100%;
+  padding-left: 8px;
+  color: white;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+}
+.bar-chart-bar.green { background: #7EC8A3; }
+.bar-chart-bar.lavender { background: #C9B8E8; }
+.bar-chart-bar.blue { background: #7DB4D9; }
+.bar-chart-bar.orange { background: #FFB74D; }
+.bar-chart-bar.red { background: #E57373; }
+
+.vertical-bar-fill {
+  height: var(--bar-height, 0%);
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+}
+
+/* Revenue summary section adjustments */
+.revenue-grid {
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+  gap: 1.5rem;
+}
+.revenue-item {
+  text-align: center; 
+  padding: 1rem;
+}
+.revenue-val {
+  font-size: 2rem; 
+  font-weight: 800;
+}
+.revenue-val.primary { color: var(--color-primary); }
+.revenue-val.accent { color: var(--color-accent); }
+.revenue-val.red { color: #E57373; }
+.revenue-val.secondary { color: var(--color-secondary); }
+.revenue-lbl {
+  font-size: 0.9375rem; 
+  color: var(--color-text-light); 
+  margin-top: 0.5rem;
+}
