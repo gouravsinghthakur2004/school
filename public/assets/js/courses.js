@@ -15,16 +15,76 @@ function showToast(message, type = 'success') {
 async function openViewModal(id) {
     const response = await fetch(`${baseUrl}/courses/getCourse/${id}`);
     const course = await response.json();
-    
+
+    // Get level color for badge
+    const levelColors = {
+        'Beginner': '#10B981',
+        'Intermediate': '#F59E0B',
+        'Advanced': '#EF4444',
+        'All Levels': '#8B5CF6'
+    };
+    const levelColor = levelColors[course.level] || '#6B7280';
+
+    // Get status badge class
+    const statusClasses = {
+        'active': 'status-active',
+        'inactive': 'status-inactive',
+        'on-leave': 'status-on-leave'
+    };
+    const statusClass = statusClasses[course.status] || '';
+    const statusLabel = course.status === 'on-leave' ? 'On Leave' :
+                        course.status.charAt(0).toUpperCase() + course.status.slice(1);
+
     document.getElementById('viewModalBody').innerHTML = `
+        <div class="course-profile-header">
+            <div class="course-profile-icon">📖</div>
+            <div class="course-profile-info">
+                <h4>${course.name}</h4>
+                <p>${course.code}</p>
+                <span class="status-badge ${statusClass}">${statusLabel}</span>
+            </div>
+        </div>
         <div class="course-details-grid">
-            <div class="detail-item"><strong>Code:</strong> ${course.code}</div>
-            <div class="detail-item"><strong>Name:</strong> ${course.name}</div>
-            <div class="detail-item"><strong>Dept:</strong> ${course.department}</div>
-            <div class="detail-item"><strong>Instructor:</strong> ${course.instructor}</div>
-            <div class="detail-item"><strong>Credits:</strong> ${course.credits}</div>
-            <div class="detail-item"><strong>Students:</strong> ${course.students}</div>
-            <div class="detail-item full-width"><strong>Description:</strong> ${course.description}</div>
+            <div class="detail-item">
+                <span class="detail-label">Course Code</span>
+                <span class="detail-value">${course.code}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Department</span>
+                <span class="detail-value">${course.department}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Instructor</span>
+                <span class="detail-value">${course.instructor}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Level</span>
+                <span class="detail-value">
+                    <span class="level-badge" style="background: ${levelColor}20; color: ${levelColor}">
+                        ${course.level}
+                    </span>
+                </span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Credits</span>
+                <span class="detail-value">${course.credits}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Duration</span>
+                <span class="detail-value">${course.duration}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Students Enrolled</span>
+                <span class="detail-value">${course.students}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Status</span>
+                <span class="detail-value">${statusLabel}</span>
+            </div>
+            <div class="detail-item full-width">
+                <span class="detail-label">Description</span>
+                <span class="detail-value">${course.description}</span>
+            </div>
         </div>
     `;
     openModal('viewModal');

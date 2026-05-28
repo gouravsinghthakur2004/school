@@ -147,8 +147,16 @@
 
 <div id="viewModal" class="modal-overlay">
     <div class="modal-content modal-large">
-        <div class="modal-header"><h3>👁️ Course Details</h3><button class="modal-close" onclick="closeModal('viewModal')">✕</button></div>
-        <div class="modal-body" id="viewModalBody"></div>
+        <div class="modal-header">
+            <h3>👁️ Course Details</h3>
+            <button class="modal-close" onclick="closeModal('viewModal')">✕</button>
+        </div>
+        <div class="modal-body" id="viewModalBody">
+            <!-- Content populated by JavaScript -->
+        </div>
+        <div class="modal-footer">
+            <button class="btn-modal btn-cancel" onclick="closeModal('viewModal')">Close</button>
+        </div>
     </div>
 </div>
 
