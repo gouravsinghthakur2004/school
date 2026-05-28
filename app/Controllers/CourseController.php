@@ -56,7 +56,9 @@ class CourseController extends BaseController
     {
         $courseData = $this->request->getPost();
 
-        if (empty($courseData['courseName']) || empty($courseData['courseCode']) || empty($courseData['department'])) {
+        if (empty($courseData['courseName']) || empty($courseData['courseCode']) ||
+            empty($courseData['department']) || empty($courseData['level']) ||
+            empty($courseData['teacher'])) {
             return redirect()->back()->with('error', 'Please fill in all required fields marked with *');
         }
 

@@ -36,18 +36,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 2. Form submission validation - let form submit normally via POST
+    // 2. Form submission - validation handled by HTML5 required attributes and server-side controller
     form.addEventListener('submit', (e) => {
-        const formData = new FormData(form);
-
-        // Manual validation for required fields
-        if (!formData.get('courseName') || !formData.get('courseCode') ||
-            !formData.get('department') || !formData.get('teacher')) {
-            e.preventDefault();
-            alert('Please fill in all required fields marked with *');
-            return;
-        }
-
         // Form will submit normally to courses/store
         // Controller handles session storage and redirect
     });
