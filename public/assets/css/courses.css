@@ -63,6 +63,44 @@
     overflow: hidden;
 }
 
+/* Action Buttons with Hover States */
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--color-beige, #eee);
+    background: var(--color-white, #fff);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.btn-icon.btn-view:hover {
+    background: #DBEAFE;
+    border-color: #3B82F6;
+    transform: scale(1.05);
+}
+
+.btn-icon.btn-edit:hover {
+    background: #FEF3C7;
+    border-color: #F59E0B;
+    transform: scale(1.05);
+}
+
+.btn-icon.btn-delete:hover {
+    background: #FEE2E2;
+    border-color: #EF4444;
+    transform: scale(1.05);
+}
+
 /* Course Code Badge */
 .course-code {
     font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Courier New', monospace;

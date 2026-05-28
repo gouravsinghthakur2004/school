@@ -123,9 +123,9 @@
                     <td><span class="status-badge status-<?= $course['status'] ?>"><?= ucfirst($course['status']) ?></span></td>
                     <td>
                         <div class="action-buttons">
-                            <button class="btn-icon" onclick="openViewModal(<?= $course['id'] ?>)">👁️</button>
-                            <button class="btn-icon" onclick="openEditModal(<?= $course['id'] ?>)">✏️</button>
-                            <button class="btn-icon" onclick="openDeleteModal(<?= $course['id'] ?>)">🗑️</button>
+                            <button class="btn-icon btn-view" onclick="openViewModal(<?= $course['id'] ?>)" title="View">👁️</button>
+                            <button class="btn-icon btn-edit" onclick="openEditModal(<?= $course['id'] ?>)" title="Edit">✏️</button>
+                            <button class="btn-icon btn-delete" onclick="openDeleteModal(<?= $course['id'] ?>)" title="Delete">🗑️</button>
                         </div>
                     </td>
                 </tr>
