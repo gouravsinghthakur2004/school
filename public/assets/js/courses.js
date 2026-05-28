@@ -13,81 +13,79 @@ function showToast(message, type = 'success') {
 
 // Fetch and Render Single View Data via AJAX
 async function openViewModal(id) {
-    const response = await fetch(`${baseUrl}/courses/getCourse/${id}`);
-    const course = await response.json();
+    try {
+        // Show loading state
+        document.getElementById('viewModalBody').innerHTML = '<div class="loading-spinner" style="text-align:center;padding:2rem;">Loading...</div>';
+        openModal('viewModal');
 
-    // Get level color for badge
-    const levelColors = {
-        'Beginner': '#10B981',
-        'Intermediate': '#F59E0B',
-        'Advanced': '#EF4444',
-        'All Levels': '#8B5CF6'
-    };
-    const levelColor = levelColors[course.level] || '#6B7280';
+        const response = await fetch(`${baseUrl}/courses/getCourse/${id}`);
+        if (!response.ok) throw new Error('Course not found');
+        const course = await response.json();
 
-    // Get status badge class
-    const statusClasses = {
-        'active': 'status-active',
-        'inactive': 'status-inactive',
-        'on-leave': 'status-on-leave'
-    };
-    const statusClass = statusClasses[course.status] || '';
-    const statusLabel = course.status === 'on-leave' ? 'On Leave' :
-                        course.status.charAt(0).toUpperCase() + course.status.slice(1);
+        // Get level color for badge
+        const levelColors = {
+            'Beginner': '#10B981',
+            'Intermediate': '#F59E0B',
+            'Advanced': '#EF4444',
+            'All Levels': '#8B5CF6'
+        };
+        const levelColor = levelColors[course.level] || '#6B7280';
 
-    document.getElementById('viewModalBody').innerHTML = `
-        <div class="course-profile-header">
-            <div class="course-profile-icon">📖</div>
-            <div class="course-profile-info">
-                <h4>${course.name}</h4>
-                <p>${course.code}</p>
-                <span class="status-badge ${statusClass}">${statusLabel}</span>
+        // Get status badge class
+        const statusClasses = {
+            'active': 'status-active',
+            'inactive': 'status-inactive',
+            'on-leave': 'status-on-leave'
+        };
+        const statusClass = statusClasses[course.status] || '';
+        const statusLabel = course.status === 'on-leave' ? 'On Leave' :
+                            course.status.charAt(0).toUpperCase() + course.status.slice(1);
+
+        // Create safe HTML structure first
+        const modalBody = document.getElementById('viewModalBody');
+        modalBody.innerHTML = `
+            <div class="course-profile-header">
+                <div class="course-profile-icon">📖</div>
+                <div class="course-profile-info">
+                    <h4 class="course-name-display"></h4>
+                    <p class="course-code-display"></p>
+                    <span class="status-badge ${statusClass} status-display"></span>
+                </div>
             </div>
-        </div>
-        <div class="course-details-grid">
-            <div class="detail-item">
-                <span class="detail-label">Course Code</span>
-                <span class="detail-value">${course.code}</span>
+            <div class="course-details-grid">
+                <div class="detail-item"><span class="detail-label">Course Code</span><span class="detail-value code-display"></span></div>
+                <div class="detail-item"><span class="detail-label">Department</span><span class="detail-value department-display"></span></div>
+                <div class="detail-item"><span class="detail-label">Instructor</span><span class="detail-value instructor-display"></span></div>
+                <div class="detail-item"><span class="detail-label">Level</span><span class="detail-value level-display"></span></div>
+                <div class="detail-item"><span class="detail-label">Credits</span><span class="detail-value credits-display"></span></div>
+                <div class="detail-item"><span class="detail-label">Duration</span><span class="detail-value duration-display"></span></div>
+                <div class="detail-item"><span class="detail-label">Students Enrolled</span><span class="detail-value students-display"></span></div>
+                <div class="detail-item"><span class="detail-label">Status</span><span class="detail-value status-value-display"></span></div>
+                <div class="detail-item full-width"><span class="detail-label">Description</span><span class="detail-value description-display"></span></div>
             </div>
-            <div class="detail-item">
-                <span class="detail-label">Department</span>
-                <span class="detail-value">${course.department}</span>
-            </div>
-            <div class="detail-item">
-                <span class="detail-label">Instructor</span>
-                <span class="detail-value">${course.instructor}</span>
-            </div>
-            <div class="detail-item">
-                <span class="detail-label">Level</span>
-                <span class="detail-value">
-                    <span class="level-badge" style="background: ${levelColor}20; color: ${levelColor}">
-                        ${course.level}
-                    </span>
-                </span>
-            </div>
-            <div class="detail-item">
-                <span class="detail-label">Credits</span>
-                <span class="detail-value">${course.credits}</span>
-            </div>
-            <div class="detail-item">
-                <span class="detail-label">Duration</span>
-                <span class="detail-value">${course.duration}</span>
-            </div>
-            <div class="detail-item">
-                <span class="detail-label">Students Enrolled</span>
-                <span class="detail-value">${course.students}</span>
-            </div>
-            <div class="detail-item">
-                <span class="detail-label">Status</span>
-                <span class="detail-value">${statusLabel}</span>
-            </div>
-            <div class="detail-item full-width">
-                <span class="detail-label">Description</span>
-                <span class="detail-value">${course.description}</span>
-            </div>
-        </div>
-    `;
-    openModal('viewModal');
+        `;
+
+        // Safely set text content for user data
+        modalBody.querySelector('.course-name-display').textContent = course.name;
+        modalBody.querySelector('.course-code-display').textContent = course.code;
+        modalBody.querySelector('.status-display').textContent = statusLabel;
+        modalBody.querySelector('.code-display').textContent = course.code;
+        modalBody.querySelector('.department-display').textContent = course.department;
+        modalBody.querySelector('.instructor-display').textContent = course.instructor;
+        modalBody.querySelector('.credits-display').textContent = course.credits;
+        modalBody.querySelector('.duration-display').textContent = course.duration;
+        modalBody.querySelector('.students-display').textContent = course.students;
+        modalBody.querySelector('.status-value-display').textContent = statusLabel;
+        modalBody.querySelector('.description-display').textContent = course.description;
+
+        // Handle level badge separately (safe HTML structure)
+        const levelBadge = modalBody.querySelector('.level-display');
+        levelBadge.innerHTML = `<span class="level-badge" style="background: ${levelColor}20; color: ${levelColor}">${course.level}</span>`;
+    } catch (error) {
+        closeModal('viewModal');
+        showToast('Failed to load course details', 'error');
+        console.error(error);
+    }
 }
 
 // Load dataset directly into form bindings
