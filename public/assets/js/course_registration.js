@@ -5,17 +5,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const courseIconInput = document.getElementById('courseIconInput');
 
     // 1. Icon Selection Engine (Replaces React state updating)
+    const selectIcon = (selectedOption) => {
+        // Remove selection class across elements
+        iconOptions.forEach(opt => {
+            opt.classList.remove('selected');
+            opt.setAttribute('aria-checked', 'false');
+        });
+
+        // Add selection layout state to targeted element
+        selectedOption.classList.add('selected');
+        selectedOption.setAttribute('aria-checked', 'true');
+
+        // Sync form payload variables
+        const chosenIcon = selectedOption.getAttribute('data-icon');
+        courseIconInput.value = chosenIcon;
+    };
+
     iconOptions.forEach(option => {
+        // Mouse click handler
         option.addEventListener('click', () => {
-            // Remove selection class across elements
-            iconOptions.forEach(opt => opt.classList.remove('selected'));
-            
-            // Add selection layout state to targeted element
-            option.classList.add('selected');
-            
-            // Sync form payload variables
-            const chosenIcon = option.getAttribute('data-icon');
-            courseIconInput.value = chosenIcon;
+            selectIcon(option);
+        });
+
+        // Keyboard navigation handler
+        option.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                selectIcon(option);
+            }
         });
     });
 
