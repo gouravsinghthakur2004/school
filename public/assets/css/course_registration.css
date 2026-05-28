@@ -128,33 +128,40 @@ body {
     resize: vertical;
 }
 
-/* Icon selection picker layout boxes style */
+/* Icon Selection Grid */
 .icon-selection {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     gap: 0.75rem;
     margin-top: 0.5rem;
+    max-width: 400px;
 }
 
 .icon-option {
     font-size: 1.5rem;
     padding: 0.75rem;
-    border: 2px solid #e2e8f0;
+    border: 2px solid var(--color-beige, #e2e8f0);
     border-radius: 12px;
     cursor: pointer;
     user-select: none;
     transition: all 0.2s ease;
+    text-align: center;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .icon-option:hover {
     transform: scale(1.05);
-    border-color: #cbd5e1;
+    border-color: var(--color-primary, #cbd5e1);
 }
 
 .icon-option.selected {
-    border-color: #3b82f6;
-    background-color: #eff6ff;
+    border-color: var(--color-primary, #3b82f6);
+    background-color: var(--color-primary-pale, #eff6ff);
     transform: scale(1.05);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
 }
 
 .icon-option:focus-visible {
