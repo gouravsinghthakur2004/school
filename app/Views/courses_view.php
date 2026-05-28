@@ -131,7 +131,16 @@
                 </tr>
                 <?php endforeach; else: ?>
                 <tr>
-                    <td colSpan="10">No courses found.</td>
+                    <td colspan="10">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📚</div>
+                            <div class="empty-state-text">No courses found</div>
+                            <div class="empty-state-subtext">Try adjusting your filters or add a new course</div>
+                            <?php if(array_filter($filters)): ?>
+                                <a href="<?= base_url('courses') ?>" class="btn btn-outline" style="margin-top: 1rem; display: inline-block;">Clear Filters</a>
+                            <?php endif; ?>
+                        </div>
+                    </td>
                 </tr>
                 <?php endif; ?>
             </tbody>

@@ -248,3 +248,27 @@
 .toast-success { background: #10b981; }
 .toast-error { background: #ef4444; }
 .pagination-container { padding: 1rem; display: flex; justify-content: flex-end; }
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 3rem 2rem;
+}
+
+.empty-state-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-state-text {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-text, #2d3748);
+    margin-bottom: 0.5rem;
+}
+
+.empty-state-subtext {
+    font-size: 0.9375rem;
+    color: var(--color-text-light, #666);
+}
