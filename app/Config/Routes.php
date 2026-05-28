@@ -50,6 +50,7 @@ $routes->post('courses/delete/(:num)', 'Courses::delete/$1');
 
 // Course registration routes
 $routes->get('course_registration', 'CourseController::create');
+$routes->get('course-registration', 'CourseController::create');
 $routes->post('courses/store', 'CourseController::store');
 
 

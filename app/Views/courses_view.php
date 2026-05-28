@@ -11,7 +11,7 @@
                 <p>Manage academic programs, subjects, and course materials</p>
             </div>
             <div class="page-header-actions">
-                <a href="<?= base_url('course-registration') ?>" class="btn btn-primary"><span>➕</span> Add Course</a>
+                <a href="<?= base_url('course_registration') ?>" class="btn btn-primary"><span>➕</span> Add Course</a>
             </div>
         </div>
     </div>
