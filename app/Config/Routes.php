@@ -3,81 +3,129 @@
 use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
+
+
+// =========================================
+// HOME & AUTH ROUTES
+// =========================================
 $routes->get('/', 'Home::index');
 $routes->get('/signup', 'Signup::index');
 $routes->get('/login', 'Login::index');
+
+
+// =========================================
+// DASHBOARD & ANALYTICS ROUTES
+// =========================================
 $routes->get('/dashboard', 'Dashboard::index');
 $routes->get('analytics', 'Analytics::index');
 
 
-//students routes
+// =========================================
+// STUDENTS ROUTES
+// =========================================
 $routes->get('students', 'StudentsController::index');
 $routes->get('students/fetch', 'StudentsController::fetchStudents');
-$routes->post('students/update', 'StudentsController::updateStudent');
+
+// Fix: students.js ke edit form submit se connect karne ke liye bind kiya id ke bina aur controller ke method se match kiya
+$routes->post('students/update', 'StudentsController::updateStudentData/0');
+$routes->post('students/update/(:num)', 'StudentsController::updateStudentData/$1');
 $routes->post('students/delete', 'StudentsController::deleteStudent');
 
-// Student registration routes
+// Student Add/Edit/View Separate Pages
+$routes->get('students/add', 'StudentsController::addStudent');
+$routes->get('students/view/(:num)', 'StudentsController::viewStudent/$1');
+$routes->post('students/save', 'StudentsController::saveStudent');
+$routes->get('students/edit/(:num)', 'StudentsController::editStudent/$1');
+
+// Student Registration & Multi-Step Routes
 $routes->get('student-registration', 'StudentsController::register');
 $routes->post('students/create', 'StudentsController::createStudent');
-// Student Multi-Step Registration
 $routes->post('students/process-registration', 'StudentsController::processRegistration');
 
 
-
-//teachers routes
+// =========================================
+// TEACHERS ROUTES
+// =========================================
 $routes->get('teachers', 'TeachersController::index');
+$routes->get('teachers/fetch', 'TeachersController::getTeachers');
 
 // API Data Endpoints (AJAX)
-$routes->get('api/teachers', 'TeachersController::getTeachers');
-$routes->post('api/teachers/update', 'TeachersController::updateTeacher');
-$routes->post('api/teachers/delete', 'TeachersController::deleteTeacher');
+$routes->post('teachers/update', 'TeachersController::updateTeacherData/0');
+$routes->post('teachers/update/(:num)', 'TeachersController::updateTeacherData/$1');
+$routes->post('teachers/delete', 'TeachersController::deleteTeacher');
 
+// Teacher Add/Edit/View Separate Pages
+$routes->get('teachers/add', 'TeachersController::addTeacher');
+$routes->get('teachers/view/(:num)', 'TeachersController::viewTeacher/$1');
+$routes->post('teachers/save', 'TeachersController::saveTeacher');
+$routes->get('teachers/edit/(:num)', 'TeachersController::editTeacher/$1');
 
-
-// Teacher registration routes
+// Teacher Registration & Multi-Step Routes
 $routes->get('teacher-registration', 'TeachersController::register');
 $routes->post('teachers/create', 'TeachersController::createTeacher');
-// Teacher Multi-Step Registration
-$routes->post('teachers/process-registration', 'TeachersController::processRegistration');
+$routes->post('teachers/processRegistration', 'TeachersController::processRegistration');
 
-//courses routes
 
+// =========================================
+// COURSES ROUTES
+// =========================================
 $routes->get('courses', 'Courses::index');
-$routes->get('courses/getCourse/(:num)', 'Courses::getCourse/$1');
-$routes->post('courses/update/(:num)', 'Courses::update/$1');
+$routes->get('courses/fetch', 'Courses::fetchCourses');
+$routes->get('courses/add', 'Courses::addCourse');
+$routes->get('courses/view/(:num)', 'Courses::viewCourse/$1');
+$routes->get('courses/edit/(:num)', 'Courses::editCourse/$1');
+$routes->post('courses/save', 'Courses::saveCourse');
+$routes->post('courses/update/(:num)', 'Courses::updateCourseRedirect/$1');
 $routes->post('courses/delete/(:num)', 'Courses::delete/$1');
 
+// Legacy API Routes (kept for compatibility)
+$routes->get('courses/getCourse/(:num)', 'Courses::getCourse/$1');
 
-// Course registration routes
+// Course Registration Routes (Multi-step form)
 $routes->get('course_registration', 'CourseController::create');
 $routes->get('course-registration', 'CourseController::create');
 $routes->post('courses/store', 'CourseController::store');
 
 
-// Attendance Routes
+// =========================================
+// ATTENDANCE ROUTES
+// =========================================
 $routes->get('attendance', 'AttendanceController::index');
 $routes->get('attendance/get_students', 'AttendanceController::getStudents');
 
-// Reports Dashboard Route
+
+// =========================================
+// REPORTS DASHBOARD ROUTE
+// =========================================
 $routes->get('reports', 'Reports::index');
 
-// Fees Management Routes
 
+// =========================================
+// FEES MANAGEMENT ROUTES
+// =========================================
 $routes->group('fees', function($routes) {
     $routes->get('/', 'Fees::index');
-    $routes->post('process-payment', 'Fees::processPayment'); // Ready for database persistence upgrades
+    $routes->post('process-payment', 'Fees::processPayment'); 
 });
 
 
-//messages route
+// =========================================
+// MESSAGES ROUTE
+// =========================================
 $routes->get('messages', 'Messages::index');
 
 
-// Calendar Routes
-
+// =========================================
+// CALENDAR ROUTES
+// =========================================
 $routes->get('calendar', 'Calendar::index');
+$routes->get('calendar/add', 'Calendar::addEventPage');
+$routes->get('calendar/view/(:num)', 'Calendar::viewEvent/$1');
+$routes->get('calendar/edit/(:num)', 'Calendar::editEventPage/$1');
+$routes->post('calendar/events/save', 'Calendar::saveEvent');
+$routes->post('calendar/events/update/(:num)', 'Calendar::updateEventRedirect/$1');
 
-// API Endpoint routes for Calendar Actions
+// Legacy API Routes (kept for compatibility with existing frontend)
 $routes->group('api', function($routes) {
     $routes->get('events', 'Calendar::getEvents');
     $routes->post('events', 'Calendar::addEvent');
@@ -85,11 +133,13 @@ $routes->group('api', function($routes) {
     $routes->delete('events/(:num)', 'Calendar::deleteEvent/$1');
 });
 
-// Profile and Settings Routes
 
+// =========================================
+// PROFILE & SETTINGS ROUTES
+// =========================================
 $routes->get('profile', 'ProfileController::index');
 $routes->post('profile/update', 'ProfileController::updateProfile');
 $routes->post('profile/change-password', 'ProfileController::changePassword');
 
-//
+// Settings Route
 $routes->get('settings', 'SettingsController::index');
